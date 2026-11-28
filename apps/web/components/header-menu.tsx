@@ -21,50 +21,42 @@ export function ServicesMenuContent({
   pathname: string;
 }) {
   return (
-    <ul className="grid w-[50rem] grid-cols-3 gap-x-2 gap-y-3 p-1">
+    <ul className="grid max-w-250 grid-cols-3 gap-x-6 gap-y-4 p-3">
       {menu?.map((pole) => {
         const href = `/services/${pole.slug}`;
         const active = isActiveHref(pathname, href);
         return (
-          <li
-            key={pole.slug}
-            className={cn(
-              "rounded-lg px-3 py-3",
-              active ? "bg-mist" : "hover:bg-mist/70",
-            )}
-          >
-            {/* Le lien du pôle et ceux des sous-pôles sont frères : un lien ne peut pas contenir un autre lien */}
+          <li key={pole.slug} className="min-w-0">
             <NavigationMenuLink
               render={
                 <Link href={href} aria-current={active ? "page" : undefined} />
               }
-              className="block"
-            >
-              <span className="font-display text-sm font-semibold text-ink">
-                {pole.title}
-              </span>
-              {pole.accroche && (
-                <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-steel">
-                  {pole.accroche}
-                </span>
+              className={cn(
+                "block rounded-md px-2 py-1.5 font-display text-sm font-semibold leading-snug text-ink transition-colors hover:bg-mist",
+                active && "bg-mist",
               )}
+            >
+              {pole.title}
             </NavigationMenuLink>
+
             {pole.sousPoles.length > 0 && (
-              <ul className="mt-2 space-y-0.5 border-t border-ink/10 pt-2">
+              <ul className="mt-1 space-y-0.5 border-l border-ink/10 pl-2">
                 {pole.sousPoles.map((s, i) => {
                   const sHref = `/services/${s.slug}`;
+                  const sActive = isActiveHref(pathname, sHref);
                   return (
                     <li key={`${s.slug ?? i}`}>
                       <NavigationMenuLink
                         render={
                           <Link
                             href={sHref}
-                            aria-current={
-                              isActiveHref(pathname, sHref) ? "page" : undefined
-                            }
+                            aria-current={sActive ? "page" : undefined}
                           />
                         }
-                        className="block rounded px-1 py-1 text-xs text-steel hover:text-ink hover:underline"
+                        className={cn(
+                          "block rounded px-2 py-1 text-[13px] leading-snug text-steel transition-colors hover:bg-mist hover:text-ink",
+                          sActive && "bg-mist text-ink",
+                        )}
                       >
                         {s.title}
                       </NavigationMenuLink>
@@ -107,60 +99,63 @@ export function CatalogueMenuContent({
   const current = poles[active] ?? poles[0];
   if (!current) return null;
 
-  const catLink =
-    "block rounded px-1 py-0.5 text-sm text-steel hover:text-ink hover:underline";
+  const catLink = cn(
+    "block rounded px-2 py-1 text-[13px] leading-snug text-steel transition-colors hover:bg-mist hover:text-ink",
+  );
+
   return (
-    <div className="grid w-[58rem] grid-cols-[15rem_1fr] gap-4">
-      <ul className="space-y-1 border-r border-ink/10 pr-3">
-        {poles.map((p, i) => {
-          const href = `/produits/${p.slug}`;
-          return (
-            <li key={p.slug}>
-              <NavigationMenuLink
-                render={
-                  <Link
-                    href={href}
-                    aria-current={
-                      isActiveHref(pathname, href) ? "page" : undefined
-                    }
-                  />
-                }
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                className={cn(
-                  "block rounded-lg px-3 py-2.5",
-                  i === active ? "bg-mist" : "hover:bg-mist/70",
-                )}
-              >
-                <span className="font-display text-sm font-semibold leading-snug text-ink">
+    <div className="grid max-w-250 grid-cols-[13rem_1fr] gap-0">
+      <div className="border-r border-ink/10 p-2">
+        <ul className="space-y-0.5">
+          {poles.map((p, i) => {
+            const href = `/produits/${p.slug}`;
+            const activePole = i === active;
+            return (
+              <li key={p.slug}>
+                <NavigationMenuLink
+                  render={
+                    <Link
+                      href={href}
+                      aria-current={
+                        isActiveHref(pathname, href) ? "page" : undefined
+                      }
+                    />
+                  }
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  className={cn(
+                    "block rounded-md px-2.5 py-2 text-sm font-semibold leading-snug text-ink transition-colors hover:bg-mist",
+                    activePole && "bg-mist",
+                  )}
+                >
                   {p.title}
-                </span>
-              </NavigationMenuLink>
-            </li>
-          );
-        })}
-        <li className="border-t border-ink/10 pt-2">
+                </NavigationMenuLink>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-2 border-t border-ink/10 pt-2">
           <NavigationMenuLink
             render={<Link href="/produits" />}
-            className="block px-3 py-1.5 text-sm font-semibold underline underline-offset-4"
+            className="block rounded-md px-2.5 py-2 text-[13px] font-semibold text-ink underline-offset-4 transition-colors hover:bg-mist hover:underline"
           >
             Voir tout le catalogue
           </NavigationMenuLink>
-        </li>
-      </ul>
+        </div>
+      </div>
 
-      <div className="min-h-64 py-1">
+      <div className="min-h-48 p-3">
         {current.sousPoles.length > 0 ? (
-          <div className="grid grid-cols-3 gap-x-6 gap-y-5">
+          <div className="grid grid-cols-3 gap-x-5 gap-y-4">
             {current.sousPoles.map((s) => (
-              <div key={s.slug}>
+              <div key={s.slug} className="min-w-0">
                 <NavigationMenuLink
                   render={<Link href={`/produits/${s.slug}`} />}
-                  className="block px-1 py-0.5 font-display text-sm font-bold leading-snug text-ink hover:underline"
+                  className="block rounded px-2 py-1 font-display text-sm font-bold leading-snug text-ink transition-colors hover:bg-mist"
                 >
                   {s.title}
                 </NavigationMenuLink>
-                <ul className="mt-1 space-y-0.5">
+                <ul className="mt-0.5 space-y-0.5">
                   {s.categories.map((c) => (
                     <li key={c.slug}>
                       <NavigationMenuLink
@@ -176,7 +171,7 @@ export function CatalogueMenuContent({
             ))}
           </div>
         ) : (
-          <ul className="grid grid-cols-3 gap-x-6 gap-y-0.5">
+          <ul className="grid grid-cols-3 gap-x-5 gap-y-0.5">
             {current.categories.map((c) => (
               <li key={c.slug}>
                 <NavigationMenuLink
