@@ -24,6 +24,8 @@ export function ScrollReveal({
       element.querySelectorAll<HTMLElement>("[data-scroll-reveal-item]"),
     );
     const targets = items.length > 0 ? items : [element];
+    gsap.set(targets, { autoAlpha: 0, y: 24 });
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -31,27 +33,24 @@ export function ScrollReveal({
           .map((entry) => entry.target);
         if (visible.length === 0) return;
 
-        gsap.fromTo(
-          visible,
-          { y: 24, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.65,
-            stagger: 0.12,
-            ease: "power2.out",
-            overwrite: true,
-          },
-        );
+        gsap.to(visible, {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.65,
+          stagger: 0.12,
+          ease: "power2.out",
+          overwrite: true,
+        });
         visible.forEach((target) => observer.unobserve(target));
       },
-      { threshold: 0.1 },
+      { threshold: 0.1, rootMargin: "0px 0px -8% 0px" },
     );
 
     targets.forEach((target) => observer.observe(target));
     return () => {
       observer.disconnect();
       gsap.killTweensOf(targets);
+      gsap.set(targets, { clearProps: "opacity,visibility,transform" });
     };
   }, { scope: root });
 

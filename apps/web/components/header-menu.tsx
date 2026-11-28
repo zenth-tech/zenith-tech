@@ -51,10 +51,10 @@ export function ServicesMenuContent({
             </NavigationMenuLink>
             {pole.sousPoles.length > 0 && (
               <ul className="mt-2 space-y-0.5 border-t border-ink/10 pt-2">
-                {pole.sousPoles.map((s) => {
+                {pole.sousPoles.map((s, i) => {
                   const sHref = `/services/${s.slug}`;
                   return (
-                    <li key={s.slug}>
+                    <li key={`${s.slug ?? i}`}>
                       <NavigationMenuLink
                         render={
                           <Link

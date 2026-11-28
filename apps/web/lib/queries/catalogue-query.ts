@@ -1,4 +1,7 @@
 import { defineQuery } from "groq";
+import type { Img } from "../types";
+
+const IMAGE = `{ alt, hotspot, crop, asset->{ _id, url, metadata { lqip, dimensions { width, height } } } }`;
 
 /** Pôles parents uniquement (ceux qui n'ont pas de parent). */
 export const polesQuery = defineQuery(`
@@ -20,12 +23,14 @@ export const catalogueQuery = defineQuery(`
     title, "slug": slug.current, accroche,
     "categories": *[_type == "categorie" && metier._ref == ^._id] | order(ordre asc) {
       title, "slug": slug.current,
+      image${IMAGE},
       "nbProduits": count(*[_type == "product" && categorie._ref == ^._id])
     },
     "sousPoles": *[_type == "metier" && parent._ref == ^._id && aCatalogue == true] | order(ordre asc) {
       title, "slug": slug.current, accroche,
       "categories": *[_type == "categorie" && metier._ref == ^._id] | order(ordre asc) {
         title, "slug": slug.current,
+        image${IMAGE},
         "nbProduits": count(*[_type == "product" && categorie._ref == ^._id])
       }
     }
@@ -36,6 +41,7 @@ export type CatalogueCategory = {
   title: string;
   slug: string;
   nbProduits: number;
+  image?: Img | null;
 };
 export type CatalogueSousPole = {
   title: string;

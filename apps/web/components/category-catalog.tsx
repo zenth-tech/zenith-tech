@@ -6,14 +6,20 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ArrowUpRight, Boxes } from "lucide-react";
 import { SanityImage } from "@/components/sanity-image";
-import { MetiersQueryResult } from "@/lib/sanity/types";
+import type { Img } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(useGSAP);
 
+type CatalogCategory = {
+  title?: string | null;
+  slug?: string | null;
+  image?: Img | null;
+};
+
 type Props = {
   metierSlug: string;
-  categories: MetiersQueryResult[number]["categories"];
+  categories: CatalogCategory[];
   variant?: "standard" | "overlay";
   titileClassName?: string;
 };

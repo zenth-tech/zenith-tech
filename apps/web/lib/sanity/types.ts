@@ -574,7 +574,16 @@ export type MenuQueryResult = Array<{
     title: string | null;
     slug: string | null;
   }>;
-  sousPoles: Array<Metier>;
+  sousPoles: Array<{
+    title: string | null;
+    slug: string | null;
+    accroche: string | null;
+    aCatalogue: boolean | null;
+    categories: Array<{
+      title: string | null;
+      slug: string | null;
+    }>;
+  }>;
 }>;
 
 // Source: lib/queries.ts
@@ -1241,8 +1250,49 @@ export type CatalogueQueryResult = Array<{
     title: string | null;
     slug: string | null;
     nbProduits: number;
+    image: {
+      alt: string | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      asset: {
+        _id: string;
+        url: string | null;
+        metadata: {
+          lqip: string | null;
+          dimensions: {
+            width: number | null;
+            height: number | null;
+          } | null;
+        } | null;
+      } | null;
+    } | null;
   }>;
-  sousPoles: Array<never>;
+  sousPoles: Array<{
+    title: string | null;
+    slug: string | null;
+    accroche: string | null;
+    categories: Array<{
+      title: string | null;
+      slug: string | null;
+      nbProduits: number;
+      image: {
+        alt: string | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        asset: {
+          _id: string;
+          url: string | null;
+          metadata: {
+            lqip: string | null;
+            dimensions: {
+              width: number | null;
+              height: number | null;
+            } | null;
+          } | null;
+        } | null;
+      } | null;
+    }>;
+  }>;
 }>;
 
 // Query TypeMap

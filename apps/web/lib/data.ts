@@ -4,6 +4,7 @@ import * as Q from "./queries";
 import * as M from "./mock";
 import type { ClientRef, Product, ProductCard } from "./types";
 import {
+  CatalogueQueryResult,
   CategorieQueryResult,
   FeaturedProductsQueryResult,
   FeaturedRealisationsQueryResult,
@@ -14,6 +15,7 @@ import {
   RealisationsQueryResult,
   SiteSettingsQueryResult,
 } from "./sanity/types";
+import { catalogueQuery } from "./queries/catalogue-query";
 
 const REVALIDATE = 60; // secondes : un changement dans Sanity apparaît sur le site en ~1 min
 
@@ -38,6 +40,13 @@ export const getHereVideo = cache(async (): Promise<string | null> => {
 export const getMenu = cache(async (): Promise<MenuQueryResult> => {
   return (await q<MenuQueryResult>(Q.menuQuery)) ?? [];
 });
+
+export const getCatalogueQuery = cache(
+  async (): Promise<CatalogueQueryResult> => {
+    const result = await client.fetch<CatalogueQueryResult>(catalogueQuery);
+    return result;
+  },
+);
 
 // ---------- Pôles ----------
 export const getMetiers = cache(async (): Promise<MetiersQueryResult> => {
