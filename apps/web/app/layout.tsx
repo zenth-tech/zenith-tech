@@ -20,6 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const name = s?.nomEntreprise ?? "ZENITH TECH-SARL";
   return {
     metadataBase: new URL(SITE_URL),
+    alternates: {
+      canonical: "./",
+    },
     title: {
       default: `${name} : Ingénierie technologique & sécurisation des infrastructures à Bamako`,
       template: `%s | ${name}`,

@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "À propos",
   description:
     "ZENITH TECH-SARL : plus de cinq ans d’expérience en sécurité électronique, énergie solaire, réseaux et systèmes d’information à Bamako.",
+  alternates: {
+    canonical: "/a-propos",
+  },
 };
 
 export default async function AboutPage() {

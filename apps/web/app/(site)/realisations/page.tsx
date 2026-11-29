@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Nos réalisations",
   description:
     "Chantiers de vidéosurveillance, d'énergie solaire, réseau informatique et de sécurité réalisés à Bamako et au Mali.",
+  alternates: {
+    canonical: "/realisations",
+  },
 };
 
 export default async function RealisationsPage() {

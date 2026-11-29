@@ -11,7 +11,14 @@ type Props = { params: Promise<{ metier: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const metier = (await params).metier;
   const m = await getMetier(metier);
-  return m ? seoMeta(m.seo, `${m.title} : catalogue`, m.accroche ?? "") : {};
+  return m
+    ? seoMeta(
+        m.seo,
+        `${m.title} : catalogue`,
+        m.accroche ?? "",
+        `/produits/${metier}`,
+      )
+    : {};
 }
 
 export default async function MetierCataloguePage({ params }: Props) {

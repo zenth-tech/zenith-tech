@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   getClients,
   getFeaturedProducts,
@@ -22,6 +23,12 @@ import {
 import { RealisationCard as RC } from "@/lib/types";
 import { RealisationCard } from "@/components/realisation-card";
 import { OutlineButton } from "@/components/ui/outline-button";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default async function HomePage() {
   const [settings, products, realisations, clients] = await Promise.all([

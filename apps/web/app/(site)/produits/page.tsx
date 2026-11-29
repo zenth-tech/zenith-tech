@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: "Catalogue des produits",
   description:
     "Caméras, contrôle d’accès, onduleurs, panneaux solaires : les produits que nous installons. Demandez votre devis.",
+  alternates: {
+    canonical: "/produits",
+  },
 };
 
 export default async function CataloguePage() {

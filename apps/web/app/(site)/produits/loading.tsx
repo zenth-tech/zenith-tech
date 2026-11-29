@@ -1,15 +1,40 @@
 import { CategoryCatalogSkeleton } from "@/components/category-catalog-skeleton";
 import { Container } from "@/components/ui";
 
-function MetierSectionSkeleton({ count = 4 }: { count?: number }) {
+function PoleSectionSkeleton({
+  directCount = 4,
+  sousPoles = 1,
+}: {
+  directCount?: number;
+  sousPoles?: number;
+}) {
   return (
     <section className="animate-pulse">
-      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-ink/15 pb-3">
-        <div className="h-8 w-48 rounded bg-ink/10" />
-        <div className="h-4 w-64 max-w-full rounded bg-ink/5" />
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/15 pb-4">
+        <div className="space-y-2">
+          <div className="h-3 w-28 rounded bg-ink/10" />
+          <div className="h-8 w-56 max-w-full rounded bg-ink/10 sm:h-9" />
+        </div>
+        <div className="h-4 w-72 max-w-full rounded bg-ink/5" />
       </div>
-      <div className="mt-5">
-        <CategoryCatalogSkeleton variant="overlay" count={count} />
+
+      <div className="mt-8 space-y-10">
+        {directCount > 0 && (
+          <CategoryCatalogSkeleton variant="overlay" count={directCount} />
+        )}
+
+        {Array.from({ length: sousPoles }).map((_, index) => (
+          <div key={index} className="space-y-4">
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+              <div className="flex items-center gap-3">
+                <div className="h-px w-8 bg-solar/40" />
+                <div className="h-6 w-40 rounded bg-ink/10" />
+              </div>
+              <div className="h-4 w-52 max-w-full rounded bg-ink/5" />
+            </div>
+            <CategoryCatalogSkeleton variant="overlay" count={4} />
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -39,11 +64,10 @@ export default function Loading() {
         </Container>
       </header>
 
-      {/* Skeletons des sections par métier */}
-      <Container className="space-y-14 py-12">
-        <MetierSectionSkeleton count={4} />
-        <MetierSectionSkeleton count={4} />
-        <MetierSectionSkeleton count={3} />
+      {/* Skeletons des sections par pôle / métier */}
+      <Container className="space-y-16 py-12 sm:py-16">
+        <PoleSectionSkeleton directCount={4} sousPoles={1} />
+        <PoleSectionSkeleton directCount={0} sousPoles={2} />
       </Container>
     </>
   );

@@ -20,7 +20,14 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { metier, categorie, produit } = await params;
   const p = await getProduct(metier, categorie, produit);
-  return p ? seoMeta(p.seo, p?.name!, p.accroche!) : {};
+  return p
+    ? seoMeta(
+        p.seo,
+        p?.name!,
+        p.accroche!,
+        `/produits/${metier}/${categorie}/${produit}`,
+      )
+    : {};
 }
 
 export default async function ProductPage({ params }: Props) {

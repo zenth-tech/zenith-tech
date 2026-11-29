@@ -1,31 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getMetiers, getSettings } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
 import { Container, PageHeader } from "@/components/ui";
 import { CtaBand } from "@/components/cta-band";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://zenith-tech-swart.vercel.app";
 
 export const metadata: Metadata = {
   title: "Nos services",
   description:
     "Sécurité électronique, énergie solaire, réseaux, cybersécurité et systèmes d’information : tous nos domaines d’intervention.",
+  alternates: {
+    canonical: "/services",
+  },
   openGraph: {
     title: "Nos services",
     description:
       "Sécurité électronique, énergie solaire, réseaux, cybersécurité et systèmes d’information : tous nos domaines d’intervention.",
     url: `${SITE_URL}/services`,
     siteName: "Zenith-Tech",
-    images: [
-      {
-        url: "https://zenith-tech.com/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Nos services",
-      },
-    ],
-    locale: "fr_FR",
+    locale: "fr_ML",
     type: "website",
   },
 };

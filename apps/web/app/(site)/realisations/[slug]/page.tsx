@@ -12,8 +12,11 @@ import { ProductCard } from "@/components/product-card";
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const r = await getRealisation((await params).slug);
-  return r ? seoMeta(r.seo, r.title!, r.resume!) : {};
+  const slug = (await params).slug;
+  const r = await getRealisation(slug);
+  return r
+    ? seoMeta(r.seo, r.title!, r.resume!, `/realisations/${slug}`)
+    : {};
 }
 
 export default async function RealisationPage({ params }: Props) {

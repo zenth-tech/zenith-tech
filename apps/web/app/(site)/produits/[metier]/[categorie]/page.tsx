@@ -18,7 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { metier, categorie } = await params;
   const c = await getCategorie(metier, categorie);
   return c
-    ? seoMeta(c.seo, `${c.title} : ${c.metier?.title}`, c?.description ?? "")
+    ? seoMeta(
+        c.seo,
+        `${c.title} : ${c.metier?.title}`,
+        c?.description ?? "",
+        `/produits/${metier}/${categorie}`,
+      )
     : {};
 }
 

@@ -11,8 +11,11 @@ import { CtaBand } from "@/components/cta-band";
 type Props = { params: Promise<{ metier: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const m = await getMetier((await params).metier);
-  return m ? seoMeta(m.seo, `${m.title} à Bamako`, m.accroche!) : {};
+  const slug = (await params).metier;
+  const m = await getMetier(slug);
+  return m
+    ? seoMeta(m.seo, `${m.title} à Bamako`, m.accroche!, `/services/${slug}`)
+    : {};
 }
 
 export default async function ServicePage({ params }: Props) {

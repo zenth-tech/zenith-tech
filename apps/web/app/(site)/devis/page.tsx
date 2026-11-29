@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "Demander un devis",
   description:
     "Décrivez votre projet de vidéosurveillance, d’énergie solaire ou de sécurité : nous vous envoyons un devis détaillé.",
+  alternates: {
+    canonical: "/devis",
+  },
 };
 
 export default async function DevisPage({
