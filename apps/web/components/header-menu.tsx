@@ -21,7 +21,7 @@ export function ServicesMenuContent({
   pathname: string;
 }) {
   return (
-    <ul className="grid max-w-250 grid-cols-3 gap-x-6 gap-y-4 p-3">
+    <ul className="grid w-250 grid-cols-3 gap-x-6 gap-y-4 p-3">
       {menu?.map((pole) => {
         const href = `/services/${pole.slug}`;
         const active = isActiveHref(pathname, href);
@@ -54,7 +54,7 @@ export function ServicesMenuContent({
                           />
                         }
                         className={cn(
-                          "block rounded px-2 py-1 text-[13px] leading-snug text-steel transition-colors hover:bg-mist hover:text-ink",
+                          "block hover:rounded-lg px-2 py-0.5 font-poppins text-[13px] leading-snug text-steel duration-200 transition-colors hover:bg-mist hover:text-ink",
                           sActive && "bg-mist text-ink",
                         )}
                       >
@@ -104,7 +104,7 @@ export function CatalogueMenuContent({
   );
 
   return (
-    <div className="grid max-w-250 grid-cols-[13rem_1fr] gap-0">
+    <div className="grid w-250 grid-cols-[13rem_1fr] gap-0">
       <div className="border-r border-ink/10 p-2">
         <ul className="space-y-0.5">
           {poles.map((p, i) => {

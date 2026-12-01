@@ -2,11 +2,13 @@ import Link from "next/link";
 import { getMenu, getSettings } from "@/lib/data";
 import { mailHref, telHref, whatsappHref } from "@/lib/site";
 import { Container } from "./ui";
+import { SocialLinks } from "./social-links";
 
 export async function SiteFooter() {
   const [menu, s] = await Promise.all([getMenu(), getSettings()]);
   const col = "space-y-2 text-sm text-white/75";
   const a = "hover:text-white hover:underline underline-offset-4";
+
   return (
     <footer className="mt-20 bg-ink pb-24 text-white lg:pb-0">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
@@ -19,6 +21,19 @@ export async function SiteFooter() {
               {s?.presentation}
             </p>
           )}
+          <div className="mt-5">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-white/55">
+              Suivez-nous
+            </p>
+            <SocialLinks
+              facebook={s?.facebook}
+              instagram={s?.instagram}
+              linkedin={s?.linkedin}
+              youtube={s?.youtube}
+              tiktok={s?.tiktok}
+              tone="dark"
+            />
+          </div>
         </div>
         <div>
           <p className="mb-3 font-display font-bold">Nos services</p>
